@@ -9,7 +9,7 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "Johnny Rourke V Maker Portfolio" 
+title                    : "Johnny Rourke V Portfolio" 
 name                     : &name "Johnny Rourke V"
 description              : &description "Johnny Rourke V's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : "https://jrourke48.github.io" # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
@@ -25,7 +25,17 @@ author:
   avatar           : "headshot.png"
   name             : "Johnny Rourke V"
   pronouns         : "he/him/his"  
-  bio              : "2025 B.S. Mechanical Engineering California Polytechnic State University, Mechatronics concentration and a minor in Computer Science, 2026 M.S. Mechanical Engineering, California Polytechnic State University."
+  bio              :   # Leave blank to show the degrees list below instead.
+  # Education, shown in the sidebar under your name. Listed in the order
+  # written here -- swap the blocks to show most-recent first.
+  degrees:
+    - year        : "2025"
+      degree      : "B.S. Mechanical Engineering"
+      institution : "California Polytechnic State University"
+      notes       : "Mechatronics concentration, minor in Computer Science"
+    - year        : "2026"
+      degree      : "M.S. Mechanical Engineering"
+      institution : "California Polytechnic State University"
   location         : "San Luis Obispo, CA USA"
   employer         : "California Polytechnic State University, San Luis Obispo"
   uri              : # URL

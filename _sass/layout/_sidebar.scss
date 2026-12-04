@@ -324,3 +324,54 @@
     }
   }
 }
+
+/* Education list in the sidebar, shown in place of the author bio. */
+.author__degrees {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: $global-font-family;
+
+  @include breakpoint($large) {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+}
+
+.author__degree {
+  margin: 0 0 0.75em;
+  line-height: 1.4;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.author__degree-year,
+.author__degree-title,
+.author__degree-institution,
+.author__degree-notes {
+  display: block;
+}
+
+.author__degree-year {
+  font-size: $type-size-7;
+  letter-spacing: 1px;
+  color: var(--global-text-color-light);
+}
+
+.author__degree-title {
+  font-size: $type-size-6;
+  font-weight: bold;
+  color: var(--global-text-color);
+}
+
+.author__degree-institution,
+.author__degree-notes {
+  font-size: $type-size-7;
+  color: var(--global-text-color-light);
+}
+
+.author__degree-notes {
+  font-style: italic;
+}

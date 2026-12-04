@@ -18,6 +18,18 @@
     <h3 class="author__name">{{ author.name }}</h3>
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
+    {% if author.degrees %}
+      <ul class="author__degrees">
+        {% for item in author.degrees %}
+          <li class="author__degree">
+            {% if item.year %}<span class="author__degree-year">{{ item.year }}</span>{% endif %}
+            {% if item.degree %}<span class="author__degree-title">{{ item.degree }}</span>{% endif %}
+            {% if item.institution %}<span class="author__degree-institution">{{ item.institution }}</span>{% endif %}
+            {% if item.notes %}<span class="author__degree-notes">{{ item.notes }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   </div>
 
   <div class="author__urls-wrapper">
