@@ -193,3 +193,22 @@ $project-gutter: 40px;
     text-align: right;
   }
 }
+
+/* "Built with" / "Source" facts at the foot of a project page. */
+.project__facts {
+  margin-top: 2.5em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--global-border-color);
+  font-size: $type-size-6;
+
+  dt {
+    margin-top: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--global-text-color-light);
+  }
+
+  dd {
+    margin: 0.25em 0 0;
+  }
+}

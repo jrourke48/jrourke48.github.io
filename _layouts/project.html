@@ -30,6 +30,19 @@ layout: default
 
     <div class="project__content" itemprop="text">
       {{ content }}
+
+      {% if page.github or page.tech %}
+        <dl class="project__facts">
+          {% if page.tech %}
+            <dt>Built with</dt>
+            <dd>{{ page.tech }}</dd>
+          {% endif %}
+          {% if page.github %}
+            <dt>Source</dt>
+            <dd><a href="{{ page.github }}"><i class="fab fa-github" aria-hidden="true"></i> {{ page.github | replace: 'https://github.com/', '' }}</a></dd>
+          {% endif %}
+        </dl>
+      {% endif %}
     </div>
 
     {% comment %} Previous / next within the projects collection. {% endcomment %}
