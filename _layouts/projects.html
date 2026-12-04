@@ -1,0 +1,49 @@
+---
+layout: default
+---
+
+{% include base_path %}
+
+{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
+  {% include page__hero.html %}
+{% endif %}
+
+<div id="main" role="main">
+  <div class="projects-page">
+    {% unless page.header.overlay_color or page.header.overlay_image %}
+      <h1 class="page__title">{{ page.title }}</h1>
+    {% endunless %}
+
+    {{ content }}
+
+    {% comment %}
+      Projects are ordered by the `order` field in each file's front matter when
+      present, otherwise alphabetically by filename.
+    {% endcomment %}
+    {% assign projects = site.projects | sort: "order" %}
+
+    <ul class="projects-grid">
+      {% for project in projects %}
+        {% unless project.hidden %}
+          <li class="projects-grid__item">
+            <a class="project-card" href="{{ project.url | relative_url }}">
+              <div class="project-card__media">
+                {% if project.thumbnail %}
+                  <img src="{{ project.thumbnail | relative_url }}"
+                       alt="{{ project.title | escape }}"
+                       loading="lazy" />
+                {% else %}
+                  <span class="project-card__placeholder">Add a thumbnail</span>
+                {% endif %}
+              </div>
+              <h2 class="project-card__title">{{ project.title }}</h2>
+              {% if project.subtitle %}
+                <p class="project-card__excerpt">{{ project.subtitle }}</p>
+              {% endif %}
+            </a>
+          </li>
+        {% endunless %}
+      {% endfor %}
+    </ul>
+  </div>
+</div>

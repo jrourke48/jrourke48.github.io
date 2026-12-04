@@ -1,0 +1,59 @@
+---
+layout: default
+---
+
+{% include base_path %}
+
+<div id="main" role="main">
+  <article class="projects-page project" itemscope itemtype="https://schema.org/CreativeWork">
+
+    <p class="project__back">
+      <a href="{{ '/projects/' | relative_url }}">&larr; All projects</a>
+    </p>
+
+    <h1 class="page__title" itemprop="headline">{{ page.title }}</h1>
+
+    {% if page.subtitle or page.date %}
+      <p class="project__meta">
+        {% if page.subtitle %}{{ page.subtitle }}{% endif %}
+        {% if page.subtitle and page.date %} &middot; {% endif %}
+        {% if page.date %}{{ page.date | date: "%Y" }}{% endif %}
+      </p>
+    {% endif %}
+
+    {% assign hero = page.header.image | default: page.thumbnail %}
+    {% if hero %}
+      <div class="project__hero">
+        <img src="{{ hero | relative_url }}" alt="{{ page.title | escape }}" />
+      </div>
+    {% endif %}
+
+    <div class="project__content" itemprop="text">
+      {{ content }}
+    </div>
+
+    {% comment %} Previous / next within the projects collection. {% endcomment %}
+    {% assign projects = site.projects | sort: "order" %}
+    {% assign idx = -1 %}
+    {% for p in projects %}
+      {% if p.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}
+    {% endfor %}
+
+    {% if idx >= 0 %}
+      <nav class="project__nav">
+        {% if idx > 0 %}
+          {% assign previdx = idx | minus: 1 %}
+          {% assign prev = projects[previdx] %}
+          <a class="project__nav-prev" href="{{ prev.url | relative_url }}">&larr; {{ prev.title }}</a>
+        {% endif %}
+        {% assign last = projects.size | minus: 1 %}
+        {% if idx < last %}
+          {% assign nextidx = idx | plus: 1 %}
+          {% assign next = projects[nextidx] %}
+          <a class="project__nav-next" href="{{ next.url | relative_url }}">{{ next.title }} &rarr;</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+
+  </article>
+</div>
